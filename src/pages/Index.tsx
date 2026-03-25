@@ -1,16 +1,23 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useAuth } from "@/contexts/AuthContext";
+import AuthPage from "./AuthPage";
+import ChatPage from "./ChatPage";
+import { Loader2 } from "lucide-react";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
-  return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
-    </div>
-  );
-};
+export default function Index() {
+  const { user, loading } = useAuth();
 
-const Index = PlaceholderIndex;
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-center">
+          <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-4">
+            <span className="text-primary-foreground font-display text-2xl font-bold">S</span>
+          </div>
+          <Loader2 className="w-5 h-5 animate-spin text-primary mx-auto" />
+        </div>
+      </div>
+    );
+  }
 
-export default Index;
+  return user ? <ChatPage /> : <AuthPage />;
+}
