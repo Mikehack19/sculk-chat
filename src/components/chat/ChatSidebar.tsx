@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useUpdateProfile } from "@/hooks/useProfile";
-import { MessageSquarePlus, Users, UserCircle, Sun, Moon, LogOut, Search, Loader2, Hash } from "lucide-react";
+import { MessageSquarePlus, Users, UserCircle, Sun, Moon, LogOut, Search, Loader2, Hash, Gamepad2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import NewChatDialog from "./NewChatDialog";
@@ -74,6 +74,11 @@ export default function ChatSidebar({
           <Button size="sm" variant="outline" onClick={onOpenProfile} title="Profile">
             <UserCircle className="w-3.5 h-3.5" />
           </Button>
+          <a href="/arcade.html" target="_blank" rel="noopener">
+            <Button size="sm" variant="outline" title="Play Games">
+              <Gamepad2 className="w-3.5 h-3.5" />
+            </Button>
+          </a>
         </div>
         <div className="relative">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
