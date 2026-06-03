@@ -2,10 +2,11 @@ import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useUpdateProfile } from "@/hooks/useProfile";
-import { MessageSquarePlus, Users, UserCircle, Sun, Moon, LogOut, Search, Loader2 } from "lucide-react";
+import { MessageSquarePlus, Users, UserCircle, Sun, Moon, LogOut, Search, Loader2, Hash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import NewChatDialog from "./NewChatDialog";
+import PublicRoomsPanel from "./PublicRoomsPanel";
 import { formatDistanceToNow } from "date-fns";
 
 interface ChatSidebarProps {
@@ -34,6 +35,7 @@ export default function ChatSidebar({
   const { signOut, user } = useAuth();
   const [search, setSearch] = useState("");
   const [showNewChat, setShowNewChat] = useState(false);
+  const [tab, setTab] = useState<"chats" | "rooms">("chats");
 
   const filtered = conversations.filter((c: any) => {
     if (!search) return true;
@@ -84,9 +86,27 @@ export default function ChatSidebar({
         </div>
       </div>
 
-      {/* Conversations list */}
+      {/* Tabs */}
+      <div className="flex border-b mx-3 mb-1">
+        <button
+          onClick={() => setTab("chats")}
+          className={`flex-1 py-1.5 text-xs font-semibold transition-colors ${tab === "chats" ? "border-b-2 border-primary text-primary" : "text-muted-foreground hover:text-foreground"}`}
+        >
+          Chats
+        </button>
+        <button
+          onClick={() => setTab("rooms")}
+          className={`flex-1 py-1.5 text-xs font-semibold flex items-center justify-center gap-1 transition-colors ${tab === "rooms" ? "border-b-2 border-primary text-primary" : "text-muted-foreground hover:text-foreground"}`}
+        >
+          <Hash className="w-3 h-3" /> Public Rooms
+        </button>
+      </div>
+
+      {/* Conversations / Rooms list */}
       <div className="flex-1 overflow-y-auto sculk-scrollbar">
-        {isLoading ? (
+        {tab === "rooms" ? (
+          <PublicRoomsPanel selectedId={selectedId} onSelect={onSelect} />
+        ) : isLoading ? (
           <div className="flex items-center justify-center py-8">
             <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
           </div>
